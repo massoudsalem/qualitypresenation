@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Code examples — Surviving the Storm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css"
+    />
+    <style>
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        background: #0d1117;
+        color: #c9d1d9;
+        padding: 2rem;
+      }
+      .card {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      .code-block {
+        background: #010409;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 1rem;
+        position: relative;
+        max-height: 520px;
+        overflow: auto;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.6rem;
+        background: #21262d;
+        color: #8b949e;
+        border: 1px solid #30363d;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.9rem;
+      }
+      a.back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #21262d;
+        color: #58a6ff;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-bottom: 1rem;
+      }
+      .page-fade-enter {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .page-fade-enter.fade-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .page-fade-exit {
+        opacity: 1;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .page-fade-exit.fade-out {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      .page-fade-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: rgba(2, 6, 23, 0.98);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 9999;
+      }
+      .page-fade-overlay.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="page-fade-overlay"
+      class="page-fade-overlay"
+      aria-hidden="true"
+    ></div>
+    <a id="back-link" class="back-link" href="index.html">← Back to slides</a>
+
+    <div id="timeouts" class="card">
+      <h3>Timeouts & Retries (Node/Express)</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">const express = require('express');
+const axios = require('axios');
+const router = express.Router();
+
+async function fetchWithRetry(url, retries = 2) {
+  try {
+    return await axios.get(url, { timeout: 5000 });
+  } catch (err) {
+    if (retries <= 0) throw err;
+    await new Promise(r => setTimeout(r, 300 * Math.pow(2, 2 - retries)));
+    return fetchWithRetry(url, retries - 1);
+  }
+}
+
+router.get('/proxy-data', async (req, res) => {
+  try {
+    const r = await fetchWithRetry('https://api.example.com/data');
+    res.json(r.data);
+  } catch (e) {
+    res.status(502).json({ error: 'upstream unavailable' });
+  }
+});
+
+module.exports = router;</code></pre>
+      </div>
+    </div>
+
+    <div id="circuit" class="card">
+      <h3>Circuit Breaker (Node/Express)</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">const express = require('express');
+const CircuitBreaker = require('opossum');
+const fetch = require('node-fetch');
+const router = express.Router();
+
+async function remoteCall() { return fetch('https://api.example.com/data'); }
+const breaker = new CircuitBreaker(remoteCall, { timeout: 3000, errorThresholdPercentage: 50, resetTimeout: 10000 });
+breaker.fallback(() => ({ error: 'fallback' }));
+
+router.get('/cb-data', async (req, res) => {
+  try {
+    const r = await breaker.fire();
+    res.json(await r.json());
+  } catch (err) {
+    res.status(503).json({ error: 'service degraded' });
+  }
+});
+
+module.exports = router;</code></pre>
+      </div>
+    </div>
+
+    <div id="bulkhead" class="card">
+      <h3>Bulkhead (Node/Express)</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">class Semaphore { constructor(max) { this.max = max; this.current = 0; this.queue = []; }
+  async acquire() { if (this.current < this.max) { this.current++; return; } await new Promise(r => this.queue.push(r)); this.current++; }
+  release() { this.current--; if (this.queue.length) this.queue.shift()(); }
+}
+const dbSemaphore = new Semaphore(5);
+
+router.get('/db-query', async (req, res) => {
+  await dbSemaphore.acquire();
+  try {
+    const rows = await db.query('SELECT * FROM users LIMIT 10');
+    res.json(rows);
+  } finally { dbSemaphore.release(); }
+});
+
+module.exports = router;</code></pre>
+      </div>
+    </div>
+
+    <div id="flags" class="card">
+      <h3>Feature Flags (Node/Express)</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">const flags = { newCheckout: false };
+function flagMiddleware(flag) {
+  return function (req, res, next) {
+    if (flags[flag]) return next();
+    res.locals.featureDisabled = true;
+    return next();
+  };
+}
+
+app.get('/checkout', flagMiddleware('newCheckout'), (req, res) => {
+  if (res.locals.featureDisabled) return res.render('checkout-old');
+  return res.render('checkout-new');
+});</code></pre>
+      </div>
+    </div>
+
+    <script>
+      const overlay = document.getElementById("page-fade-overlay");
+      if (overlay) {
+        overlay.classList.add("visible");
+        requestAnimationFrame(() => {
+          overlay.classList.remove("visible");
+        });
+      }
+
+      const backLink = document.getElementById("back-link");
+      try {
+        const origin = sessionStorage.getItem("examples-origin");
+        if (origin) {
+          backLink.setAttribute("href", origin);
+        }
+      } catch (err) {
+        console.warn("Unable to read examples-origin", err);
+      }
+      backLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        const href = backLink.getAttribute("href");
+        if (overlay) overlay.classList.add("visible");
+        setTimeout(() => {
+          try {
+            sessionStorage.removeItem("examples-origin");
+          } catch (err) {
+            console.warn("sessionStorage remove failed", err);
+          }
+          location.href = href;
+        }, 300);
+      });
+
+      function copyCode(button) {
+        const pre = button.parentElement.querySelector("pre");
+        const text = pre.innerText;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          button.innerText = "Copied!";
+        } catch (e) {
+          console.error("copy failed", e);
+          button.innerText = "Failed!";
+        }
+        document.body.removeChild(ta);
+        setTimeout(() => (button.innerText = "Copy"), 2000);
+      }
+
+      function showByHash() {
+        const hash = (location.hash || "").replace("#", "");
+        const cards = Array.from(document.querySelectorAll(".card"));
+        if (!hash) {
+          cards.forEach((c) => (c.style.display = "block"));
+          return;
+        }
+        let matched = false;
+        cards.forEach((c) => {
+          if (c.id === hash) {
+            c.style.display = "block";
+            matched = true;
+            c.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else c.style.display = "none";
+        });
+        if (!matched) cards.forEach((c) => (c.style.display = "block"));
+      }
+
+      window.addEventListener("hashchange", showByHash);
+      showByHash();
+
+      (function loadHLJS() {
+        const s = document.createElement("script");
+        s.src =
+          "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js";
+        s.onload = () => {
+          try {
+            hljs.highlightAll();
+          } catch (e) {
+            console.warn("hljs failed", e);
+          }
+        };
+        s.onerror = () => {
+          console.warn("Failed to load highlight.js");
+        };
+        document.head.appendChild(s);
+      })();
+    </script>
+  </body>
+</html>

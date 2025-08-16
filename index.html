@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surviving the Storm: Proactive Risk & Crisis Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0d1117;
+        color: #c9d1d9;
+        background-image: radial-gradient(#21262d 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+      .slide-section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        scroll-margin-top: 2rem;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        transition: all 0.2s ease-in-out;
+        color: #8b949e;
+      }
+      .nav-link:hover {
+        background-color: #21262d;
+        color: #f0f6fc;
+      }
+      .nav-link.active {
+        background-color: #1f6feb;
+        color: #f0f6fc;
+        font-weight: 600;
+        box-shadow: 0 4px 14px 0 rgba(31, 111, 235, 0.3);
+      }
+      .nav-link .icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        transition: transform 0.2s ease-in-out;
+      }
+      .nav-link:hover .icon {
+        transform: scale(1.1);
+      }
+      .highlight-text {
+        font-weight: 600;
+        color: #58a6ff;
+      }
+      .code-block {
+        background-color: #010409;
+        border: 1px solid #30363d;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        overflow-x: auto;
+        position: relative;
+      }
+      .code-block pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-size: 0.9rem;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background-color: #21262d;
+        color: #8b949e;
+        border: 1px solid #30363d;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        opacity: 0.6;
+        transition: all 0.2s ease;
+      }
+      .code-block:hover .copy-btn {
+        opacity: 1;
+        background-color: #30363d;
+        color: #f0f6fc;
+      }
+      .card {
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 0.75rem;
+        transition: all 0.2s ease-in-out;
+        display: flex;
+        flex-direction: column;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        border-color: #8b949e;
+      }
+      .card-content {
+        flex-grow: 1;
+      }
+      .card-icon {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+        color: #8b949e;
+      }
+      .icon-bullet {
+        width: 1.5rem;
+        height: 1.5rem;
+        flex-shrink: 0;
+        margin-right: 0.75rem;
+      }
+      .toggle-notes-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: #21262d;
+        color: #8b949e;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #30363d;
+        transition: all 0.2s ease;
+      }
+      .toggle-notes-btn:hover {
+        background-color: #30363d;
+        color: #f0f6fc;
+      }
+      .speaker-notes {
+        background-color: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        line-height: 1.7;
+      }
+      .flashcard-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        background-color: #21262d;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border: 1px solid #30363d;
+        transition: all 0.2s ease;
+      }
+      .flashcard-toggle:hover {
+        border-color: #1f6feb;
+        color: #f0f6fc;
+      }
+      .flashcard-toggle .fa-info-circle {
+        color: #8b949e;
+        transition: color 0.2s;
+      }
+      .flashcard-toggle:hover .fa-info-circle {
+        color: #58a6ff;
+      }
+      .hidden {
+        display: none;
+      }
+      .flashcard-details {
+        background-color: #010409;
+        border: 1px solid #30363d;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-top: 0.75rem;
+        transition: all 0.3s ease-in-out;
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 1000px;
+      }
+      .flashcard-details.hidden {
+        opacity: 0;
+        transform: translateY(-10px);
+        max-height: 0;
+        padding: 0;
+        margin: 0;
+        border: none;
+      }
+      .flashcard-toggle.active {
+        background-color: #1f6feb;
+        color: #f0f6fc;
+        border-color: #1f6feb;
+      }
+      .flashcard-toggle.active .fa-info-circle {
+        color: #f0f6fc;
+      }
+      .language-js{
+        display:flex;
+        height: 150px;
+  overflow-y: auto;
+  overflow-x: hidden;
+      }
+      .flip-card {
+        perspective: 1000px;
+        display: inline-block;
+        background: #161b22;
+        border: 1px solid #30363d;
+        padding: 0.25rem 0.5rem;
+        margin: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        vertical-align: middle;
+        border-radius: 9999px;
+      }
+      .flip-card i,
+      .flip-card span {
+        color: #58a6ff;
+      }
+      .flip-card:focus {
+        outline: 3px solid rgba(31, 111, 235, 0.35);
+        outline-offset: 4px;
+      }
+      .flip-card-inner {
+        position: relative;
+        display: inline-grid;
+        width: auto;
+        min-width: 120px;
+        min-height: 40px;
+        transition: transform 0.6s;
+        -webkit-transition: -webkit-transform 0.6s;
+        transform-style: preserve-3d;
+        -webkit-transform-style: preserve-3d;
+        transform-origin: center center;
+        -webkit-transform-origin: center center;
+        grid-auto-flow: dense;
+      }
+      .flip-card.flipped .flip-card-inner {
+        transform: rotateY(180deg);
+        -webkit-transform: rotateY(180deg);
+      }
+      .flip-card-front,
+      .flip-card-back {
+        position: relative;
+        grid-area: 1 / 1 / 2 / 2;
+        width: 100%;
+        box-sizing: border-box;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        transform-style: preserve-3d;
+      }
+      .flip-card-front {
+        z-index: 2;
+        background-color: #21262d;
+        border: 1px solid #30363d;
+        color: #c9d1d9;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .flip-card-back {
+        transform: rotateY(180deg);
+        -webkit-transform: rotateY(180deg);
+        background-color: #010409;
+        border: 1px solid #30363d;
+        color: #c9d1d9;
+        padding: 0.75rem 1rem;
+        text-align: left;
+        z-index: 1;
+      }
+      .flip-card-container {
+        perspective: 1200px;
+      }
+      .card-flip-inner {
+        position: relative;
+        transition: transform 0.7s;
+        transform-style: preserve-3d;
+        -webkit-transform-style: preserve-3d;
+      }
+      .flip-card-container.flipped .card-flip-inner {
+        transform: rotateY(180deg);
+      }
+      .card-face {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 1rem;
+        box-sizing: border-box;
+      }
+      .card-front {
+        z-index: 2;
+      }
+      .card-back {
+        transform: rotateY(180deg);
+        z-index: 1;
+        background-color: rgba(1, 4, 9, 0.95);
+        border-radius: 0.75rem;
+      }
+
+      .flip-card.flipped .flip-card-back {
+        z-index: 3;
+      }
+      .flip-card.flipped .flip-card-front {
+        z-index: 2;
+      }
+  .page-fade-overlay { position: fixed; inset: 0; pointer-events: none; background: rgba(2,6,23,0.98); opacity: 0; transition: opacity 0.35s ease; z-index: 9999; }
+  .page-fade-overlay.visible { opacity: 1; pointer-events: auto; }
+    </style>
+  </head>
+  <body class="flex">
+  <div id="page-fade-overlay" class="page-fade-overlay" aria-hidden="true"></div>
+    <svg width="0" height="0" class="absolute">
+      <defs>
+        <symbol
+          id="icon-intro"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </symbol>
+        <symbol
+          id="icon-why"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </symbol>
+        <symbol
+          id="icon-strategy"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </symbol>
+        <symbol
+          id="icon-code"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </symbol>
+        <symbol
+          id="icon-crisis"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+          ></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </symbol>
+        <symbol
+          id="icon-conclusion"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </symbol>
+        <symbol id="icon-notes" viewBox="0 0 20 20" fill="currentColor">
+          <path
+            fill-rule="evenodd"
+            d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+            clip-rule="evenodd"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <aside
+      class="hidden lg:block w-72 bg-gray-900/50 backdrop-blur-sm p-6 sticky top-0 h-screen overflow-y-auto border-r border-gray-800"
+    >
+      <h1 class="text-2xl font-extrabold text-white mb-2">
+        Surviving the Storm
+      </h1>
+      <p class="text-sm text-gray-400 mb-8">Proactive Risk Management</p>
+      <nav id="sidebar-nav">
+        <ul class="space-y-2">
+          <li>
+            <a href="#part1" class="nav-link"
+              ><svg class="icon"><use href="#icon-intro" /></svg> 1.
+              Introduction</a
+            >
+          </li>
+          <li>
+            <a href="#part2" class="nav-link"
+              ><svg class="icon"><use href="#icon-why" /></svg> 2. The "Why"</a
+            >
+          </li>
+          <li>
+            <a href="#part3" class="nav-link"
+              ><svg class="icon"><use href="#icon-strategy" /></svg> 3.
+              Proactive Strategies</a
+            >
+          </li>
+          <li>
+            <a href="#part4" class="nav-link"
+              ><svg class="icon"><use href="#icon-code" /></svg> 4. Defensive
+              Programming</a
+            >
+          </li>
+          <li>
+            <a href="#part5" class="nav-link"
+              ><svg class="icon"><use href="#icon-crisis" /></svg> 5. Crisis
+              Management</a
+            >
+          </li>
+          <li>
+            <a href="#part6" class="nav-link"
+              ><svg class="icon"><use href="#icon-conclusion" /></svg> 6.
+              Conclusion</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-4 sm:p-6 md:p-10">
+      <div class="max-w-5xl mx-auto">
+        <section id="part1" class="slide-section">
+          <div class="card p-8 md:p-10">
+            <p class="text-xl font-bold text-amber-400 mb-4">
+              Part 1: The Inevitable Storm
+            </p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+              Introduction: Failure is Not an Option—It's a Guarantee.
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  Core Principles
+                </h3>
+                <ul class="space-y-4 text-gray-300">
+                  <li class="flex items-start">
+                    <svg class="icon-bullet text-amber-400">
+                      <use href="#icon-crisis" /></svg
+                    ><span
+                      ><span class="highlight-text">The Hook:</span> The 3 AM
+                      PagerDuty alert isn't a hypothetical, it's a rite of
+                      passage for modern software teams.</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="icon-bullet text-amber-400">
+                      <use href="#icon-why" /></svg
+                    ><span
+                      ><span class="highlight-text">The Core Problem:</span> In
+                      complex, distributed systems, 100% uptime is a myth. The
+                      goal is not to prevent failure, but to survive it.</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="icon-bullet text-amber-400">
+                      <use href="#icon-strategy" /></svg
+                    ><span
+                      ><span class="highlight-text">The Mindset Shift:</span> We
+                      must evolve from a reactive "Break-Fix" culture to a
+                      proactive "Assume-Failure" engineering discipline.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-700">
+                <h3 class="font-bold text-white text-lg mb-3">
+                  Narrative Snippet
+                </h3>
+                <blockquote
+                  class="text-gray-400 italic border-l-4 border-amber-400 pl-4"
+                >
+                  "...the goal of a mature engineering organization, is to build
+                  <span class="highlight-text">resilient</span> systems. Systems
+                  that are designed to withstand failure, that can gracefully
+                  degrade... and that can recover quickly..."
+                </blockquote>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+              <button class="toggle-notes-btn">
+                <svg class="w-5 h-5"><use href="#icon-notes" /></svg>
+                <span class="button-text">Show Speaker Notes</span>
+              </button>
+              <div class="speaker-notes hidden mt-4">
+                <p>
+                  "Good morning, everyone. Let's start with a scene I'm sure is
+                  familiar to many of you. It's 3 AM. Your phone buzzes... The
+                  PagerDuty alert screams: `CRITICAL MELTDOWN`. Your heart
+                  pounds. The 'war room' Slack channel is already exploding.
+                  We've all been there. This isn't a hypothetical; it's a rite
+                  of passage. The core problem we're here to talk about today is
+                  this: in the world of distributed systems and microservices,
+                  <span class="highlight-text"
+                    >failure is not an 'if' but a 'when.'</span
+                  >
+                  The idea that we can build a perfectly unbreakable system is a
+                  fantasy. The real goal is to build
+                  <span class="highlight-text">resilient</span> systems—systems
+                  designed to withstand failure, gracefully degrade, and recover
+                  quickly. This requires a fundamental mindset shift from the
+                  old, reactive 'break-fix' model of waiting for an alert and
+                  scrambling heroes to fix it. That approach leads to burnout
+                  and a fragile system. The new, proactive way is to
+                  <span class="highlight-text">'assume-failure.'</span> We must
+                  engineer our systems with the core assumption that components
+                  will fail. So, here's our plan. We'll explore the 'why' of
+                  this new reality. Then, we'll dive into the 'how'—proactive
+                  strategies at the infrastructure level and defensive patterns
+                  in our code. We'll cover crisis management and the crucial
+                  role of blameless post-mortems. Finally, we'll peek at the
+                  future of resilient systems."
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="part2" class="slide-section">
+          <div class="card p-8 md:p-10">
+            <p class="text-xl font-bold text-sky-400 mb-4">
+              Part 2: The Modern Threat Landscape
+            </p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+              Why are modern applications so fragile?
+            </h2>
+            <div class="space-y-8">
+              <div>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  The New Failure Points
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div class="card p-6">
+                    <i class="fas fa-network-wired card-icon text-sky-400"></i>
+                    <div class="card-content">
+                      <h4 class="font-bold text-white mb-2">Microservices</h4>
+                      <p class="text-gray-400 text-sm">
+                        By breaking the monolith, we introduced the network as a
+                        primary failure point. Every API call is a potential
+                        source of latency, timeouts, and partitions.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card p-6">
+                    <i class="fas fa-cloud card-icon text-sky-400"></i>
+                    <div class="card-content">
+                      <h4 class="font-bold text-white mb-2">The Cloud</h4>
+                      <p class="text-gray-400 text-sm">
+                        Infrastructure is now ephemeral. Servers are treated
+                        like cattle, not pets, and can be terminated at any
+                        moment. Our apps must be stateless and fault-tolerant.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card p-6">
+                    <i class="fab fa-docker card-icon text-sky-400"></i>
+                    <div class="card-content">
+                      <h4 class="font-bold text-white mb-2">Containers</h4>
+                      <p class="text-gray-400 text-sm">
+                        Docker and Kubernetes add powerful but complex
+                        abstractions. We now worry about resource contention,
+                        image security, and overlay network issues.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card p-6">
+                <h3 class="font-bold text-white text-lg mb-3">
+                  The Business Impact is Real
+                </h3>
+                <ul class="space-y-3 text-gray-300">
+                  <li class="flex items-center">
+                    <i class="fas fa-dollar-sign icon-bullet text-sky-400"></i
+                    ><span
+                      ><span class="highlight-text">Lost Revenue:</span>
+                      Downtime directly impacts the bottom line.</span
+                    >
+                  </li>
+                    <i class="fas fa-heart-crack icon-bullet text-sky-400"></i
+                    ><span
+                      ><span class="highlight-text">Damaged Reputation:</span>
+                      Trust is hard to earn and easy to lose.</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <i class="fas fa-battery-empty icon-bullet text-sky-400"></i
+                    ><span
+                      ><span class="highlight-text">Developer Burnout:</span>
+                      Constant firefighting kills morale and innovation.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+              <button class="toggle-notes-btn">
+                <svg class="w-5 h-5"><use href="#icon-notes" /></svg>
+                <span class="button-text">Show Speaker Notes</span>
+              </button>
+              <div class="speaker-notes hidden mt-4">
+                <p>
+                  "So, why is this conversation so critical today? The landscape
+                  has fundamentally changed, starting with the move from
+                  <span class="highlight-text">monoliths to microservices</span
+                  >. With a monolith, failure was simple: the whole thing was
+                  either up or down. Microservices gave us scalability and team
+                  autonomy, but now failures are complex, cascading events. The
+                  problem is no longer just in the code; it's between the
+                  services, across an unreliable network. This is compounded by
+                  our move to the <span class="highlight-text">cloud</span>. We
+                  must shift from the 'pets' mindset, where we nurse a server
+                  named 'thor' back to health, to a 'cattle' mindset, where
+                  infrastructure is anonymous and disposable. Cloud platforms
+                  are ephemeral by design; a Kubernetes pod can be rescheduled
+                  at any time. Our apps have to survive this.
+                  <span class="highlight-text">Docker and Kubernetes</span> add
+                  another powerful but complex layer. We now worry about new
+                  problems: secure base images, resource contention on nodes,
+                  and the complex virtual networks that connect our services.
+                  Finally, this isn't just a technical challenge. Downtime has a
+                  severe business impact: lost revenue, a damaged reputation,
+                  and burned-out engineering teams. Building resilient systems
+                  is about protecting the business and your most valuable asset:
+                  your people."
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Proactive Strategies -->
+        <section id="part3" class="slide-section">
+          <div class="card p-8 md:p-10">
+            <p class="text-xl font-bold text-teal-400 mb-4">
+              Part 3: Building a Resilient System
+            </p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+              The work we do before the crisis.
+            </h2>
+            <div class="space-y-8">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6 flip-card-container">
+                  <div class="card-flip-inner">
+                    <div class="card-face card-front">
+                      <i class="fas fa-code-branch card-icon text-teal-400"></i>
+                      <div class="card-content">
+                        <h4 class="font-bold text-white mb-2">
+                          Infrastructure as Code (IaC)
+                        </h4>
+                        <p class="text-gray-400 text-sm">
+                          Define your entire infrastructure in
+                          version-controlled files using tools like
+                          <span class="flashcard-container inline-block">
+                            <button
+                              class="flip-card"
+                              aria-label="Terraform flashcard"
+                            >
+                              <i class="fab fa-terraform text-teal-400"></i>
+                              <span class="ml-2">Terraform</span>
+                              <i class="fas fa-info-circle ml-2"></i>
+                            </button> </span
+                          >. This enables repeatable, auditable, and easily
+                          recoverable environments.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="card-face card-back" id="flashcard-terraform">
+                      <p class="font-bold text-white">Terraform</p>
+                      <p class="text-sm text-gray-400">
+                        An open-source tool for building, changing, and
+                        versioning infrastructure safely and efficiently. It
+                        uses a declarative configuration language to describe
+                        your desired state.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card p-6 flip-card-container">
+                  <div class="card-flip-inner">
+                    <div class="card-face card-front">
+                      <i class="fas fa-vial card-icon text-teal-400"></i>
+                      <div class="card-content">
+                        <h4 class="font-bold text-white mb-2">
+                          Chaos Engineering
+                        </h4>
+                        <p class="text-gray-400 text-sm">
+                          Don't wait for failure to find you. Intentionally
+                          inject controlled failures with tools like
+                          <span class="flashcard-container inline-block">
+                            <button
+                              class="flip-card"
+                              aria-label="Litmus flashcard"
+                            >
+                              <span class="ml-0">Litmus</span>
+                              <i class="fas fa-info-circle ml-2"></i>
+                            </button>
+                          </span>
+                          to proactively discover and fix weaknesses in your
+                          system.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="card-face card-back" id="flashcard-litmus">
+                      <p class="font-bold text-white">LitmusChaos</p>
+                      <p class="text-sm text-gray-400">
+                        An open-source Chaos Engineering framework for
+                        Kubernetes that helps you find weaknesses in your
+                        deployments by running chaos experiments in a controlled
+                        way.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  The Three Pillars of Observability
+                </h3>
+                <div class="grid sm:grid-cols-3 gap-6 text-center">
+                  <!-- Logging -->
+                  <div class="card p-6 flip-card-container">
+                    <div class="card-flip-inner">
+                      <div class="card-face card-front">
+                        <i class="fas fa-file-alt card-icon text-teal-400"></i>
+                        <p class="font-bold text-white text-lg">Logging</p>
+                        <p class="text-sm text-gray-400">Structured, searchable events that tell you "what happened."</p>
+                        <div class="mt-3">
+                          <button class="flip-card" aria-label="Logging tools flashcard"><i class="fas fa-database"></i> <span class="ml-2">Tools</span></button>
+                        </div>
+                      </div>
+                      <div class="card-face card-back" id="flashcard-logging">
+                        <p class="font-bold text-white">Logging Tools</p>
+                        <p class="text-sm text-gray-400">Fluentd / ELK stack — centralized logging and parsing for structured events.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Metrics -->
+                  <div class="card p-6 flip-card-container">
+                    <div class="card-flip-inner">
+                      <div class="card-face card-front">
+                        <i class="fas fa-chart-line card-icon text-teal-400"></i>
+                        <p class="font-bold text-white text-lg">Metrics</p>
+                        <p class="text-sm text-gray-400">Aggregated time-series data that tells you "how bad it is."</p>
+                        <div class="mt-3">
+                          <button class="flip-card" aria-label="Metrics tools flashcard"><i class="fas fa-chart-area"></i> <span class="ml-2">Tools</span></button>
+                        </div>
+                      </div>
+                      <div class="card-face card-back" id="flashcard-metrics">
+                        <p class="font-bold text-white">Metrics Tools</p>
+                        <p class="text-sm text-gray-400">Prometheus + Grafana — scrape time-series metrics and visualize golden signals.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tracing -->
+                  <div class="card p-6 flip-card-container">
+                    <div class="card-flip-inner">
+                      <div class="card-face card-front">
+                        <i class="fas fa-sitemap card-icon text-teal-400"></i>
+                        <p class="font-bold text-white text-lg">Tracing</p>
+                        <p class="text-sm text-gray-400">The story of a single request that tells you "where it happened."</p>
+                        <div class="mt-3">
+                          <button class="flip-card" aria-label="Tracing tools flashcard"><i class="fas fa-network-wired"></i> <span class="ml-2">Tools</span></button>
+                        </div>
+                      </div>
+                      <div class="card-face card-back" id="flashcard-tracing">
+                        <p class="font-bold text-white">Tracing Tools</p>
+                        <p class="text-sm text-gray-400">OpenTelemetry + Jaeger — distributed traces to locate latency and errors across services.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <div class="speaker-notes hidden mt-4">
+                <p>
+                  "Okay, let's get into the 'how.' This is the proactive work we
+                  do before a crisis. It starts with your foundation:
+                  <span class="highlight-text"
+                    >Infrastructure as Code (IaC)</span
+                  >. Stop making manual changes. Define your entire
+                  infrastructure in files using a tool like
+                  <span class="highlight-text">Terraform</span> and check it
+                  into Git. This gives you repeatability, auditing, and a robust
+                  disaster recovery plan. Hand-in-hand with this is
+                  <span class="highlight-text">Immutable Infrastructure</span>.
+                  Never modify a running server. To deploy, you build a new
+                  image and replace the old instances. This eliminates
+                  configuration drift and makes your system predictable. Next,
+                  if infrastructure is the foundation,
+                  <span class="highlight-text">Observability</span> is your eyes
+                  and ears. You can't fix what you can't see. This rests on
+                  three pillars:
+                  <span class="highlight-text">structured logging</span>, using
+                  tools like <span class="highlight-text">Fluentd</span> and
+                  <span class="highlight-text">Google Cloud Logging</span>;
+                  <span class="highlight-text">metrics</span>, where you track
+                  the golden signals with
+                  <span class="highlight-text">Prometheus</span> and visualize
+                  them in <span class="highlight-text">Grafana</span>; and most
+                  critically for microservices,
+                  <span class="highlight-text">distributed tracing</span>.
+                  Instrumenting your code with
+                  <span class="highlight-text">OpenTelemetry</span> and
+                  visualizing traces in
+                  <span class="highlight-text">Jaeger</span> will turn a
+                  multi-hour investigation into a 5-minute task. Finally, let's
+                  talk about
+                  <span class="highlight-text">Chaos Engineering</span>. This
+                  means we intentionally break things in a controlled way. Use
+                  frameworks like <span class="highlight-text">Litmus</span> for
+                  Kubernetes to run scientific experiments: form a hypothesis
+                  ('If the recommendation service fails, the page will still
+                  load'), run the experiment, and analyze the results. The goal
+                  isn't chaos; it's building confidence."
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: Defensive Programming -->
+        <section id="part4" class="slide-section">
+          <div class="card p-8 md:p-10">
+            <p class="text-xl font-bold text-indigo-400 mb-4">
+              Part 4: The Code-Level Firewall
+            </p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+              Writing code that expects failure.
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Timeouts & Retries (flip) -->
+              <div class="card p-6 flip-card-container">
+                <div class="card-flip-inner">
+                  <div class="card-face card-front">
+                    <i class="fas fa-stopwatch card-icon text-indigo-400"></i>
+                    <h4 class="font-bold text-white mb-2">Timeouts & Retries</h4>
+                    <p class="text-gray-400 text-sm mb-4">Never wait forever for a response. Retry failed requests intelligently with exponential backoff and jitter to avoid overwhelming a struggling service.</p>
+                    <div class="mt-3">
+                      <button class="flip-card" aria-label="Timeouts example flashcard"><i class="fas fa-code"></i> <span class="ml-2">Example</span></button>
+                    </div>
+                  </div>
+                  <div class="card-face card-back">
+                    <p class="font-bold text-white">Timeouts & Retries (Node/Express)</p>
+                    <p class="text-sm text-gray-400 mt-3">Includes axios timeout and an exponential-retry helper with jitter to avoid thundering herds.</p>
+                    <div class="mt-3 flex items-center gap-3 highlight-text">
+                      <a class="toggle-link" href="code-examples.html#timeouts" target="_self">Learn More...</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Circuit Breaker (flip) -->
+              <div class="card p-6 flip-card-container">
+                <div class="card-flip-inner">
+                  <div class="card-face card-front">
+                    <i class="fas fa-bolt card-icon text-indigo-400"></i>
+                    <h4 class="font-bold text-white mb-2">Circuit Breaker Pattern</h4>
+                    <p class="text-gray-400 text-sm">Automatically stop requests to a service that is known to be failing. Use a library like <span class="tool-item">opossum</span>.</p>
+                    <div class="mt-3">
+                      <button class="flip-card" aria-label="Circuit breaker example flashcard"><i class="fas fa-code"></i> <span class="ml-2">Example</span></button>
+                    </div>
+                  </div>
+                  <div class="card-face card-back">
+                    <p class="font-bold text-white">Circuit Breaker (Node/Express)</p>
+                    <p class="text-sm text-gray-400 mt-3">Demonstrates an opossum-based circuit breaker with a fallback to degrade gracefully.</p>
+                    <div class="mt-3 flex items-center gap-3 highlight-text">
+                      <a class="toggle-link" href="code-examples.html#circuit" target="_self">Learn More...</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bulkhead Pattern (flip) -->
+              <div class="card p-6 flip-card-container">
+                <div class="card-flip-inner">
+                  <div class="card-face card-front">
+                    <i class="fas fa-ship card-icon text-indigo-400"></i>
+                    <h4 class="font-bold text-white mb-2">Bulkhead Pattern</h4>
+                    <p class="text-gray-400 text-sm">Isolate resources (like connection pools) for each dependency to prevent cascading failures.</p>
+                    <div class="mt-3">
+                      <button class="flip-card" aria-label="Bulkhead example flashcard"><i class="fas fa-code"></i> <span class="ml-2">Example</span></button>
+                    </div>
+                  </div>
+                  <div class="card-face card-back">
+                    <p class="font-bold text-white">Bulkhead (Node/Express)</p>
+                    <p class="text-sm text-gray-400 mt-3">Shows a simple semaphore bulkhead that limits concurrent DB requests to protect resources.</p>
+                    <div class="mt-3 flex items-center gap-3 highlight-text">
+                      <a class="toggle-link" href="code-examples.html#bulkhead" target="_self">Learn More...</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Feature Flags (flip) -->
+              <div class="card p-6 flip-card-container">
+                <div class="card-flip-inner">
+                  <div class="card-face card-front">
+                    <i class="fas fa-toggle-on card-icon text-indigo-400"></i>
+                    <h4 class="font-bold text-white mb-2">Feature Flags</h4>
+                    <p class="text-gray-400 text-sm">Wrap non-critical features in flags so you can disable them in real-time during a crisis.</p>
+                    <div class="mt-3">
+                      <button class="flip-card" aria-label="Feature flags example flashcard"><i class="fas fa-code"></i> <span class="ml-2">Example</span></button>
+                    </div>
+                  </div>
+                  <div class="card-face card-back">
+                    <p class="font-bold text-white">Feature Flags (Node/Express)</p>
+                    <p class="text-sm text-gray-400 mt-3">Contains a lightweight feature-flag middleware to toggle routes for graceful degradation.</p>
+                    <div class="mt-3 flex items-center gap-3 highlight-text">
+                      <a class="toggle-link" href="code-examples.html#flags" target="_self">Learn More...</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+              <button class="toggle-notes-btn">
+                <svg class="w-5 h-5"><use href="#icon-notes" /></svg>
+                <span class="button-text">Show Speaker Notes</span>
+              </button>
+              <div class="speaker-notes hidden mt-4">
+                <p>
+                  "Alright, we've covered the infrastructure and system-level
+                  strategies. Now, let's bring it all the way down to the code
+                  we write every day. This is where
+                  <span class="highlight-text">defensive programming</span>
+                  comes in. The most fundamental pattern is
+                  <span class="highlight-text">Timeouts and Retries</span>.
+                  Never make a network call without a timeout. When a request
+                  fails, don't just retry instantly. Use
+                  <span class="highlight-text"
+                    >Exponential Backoff with Jitter</span
+                  >
+                  to give the struggling service breathing room. The next level
+                  of defense is the
+                  <span class="highlight-text">Circuit Breaker</span>. It
+                  monitors a dependency, and if failures are too high, it
+                  trips—failing requests fast without even trying to call the
+                  broken service. You don't need to code this yourself; use a
+                  solid library like
+                  <span class="highlight-text">`opossum`</span> for Node.js. The
+                  <span class="highlight-text">Bulkhead</span> pattern is about
+                  resource isolation. Just like bulkheads on a ship, you should
+                  have separate connection pools for each microservice you call.
+                  If one service goes down and exhausts its pool, it doesn't
+                  sink the entire ship. Finally, use
+                  <span class="highlight-text">Feature Flags</span> to enable
+                  <span class="highlight-text">Graceful Degradation</span>. Not
+                  all features are critical. If your recommendation service
+                  fails, the page should still load. By wrapping that feature in
+                  a flag, you can disable it remotely during an incident, which
+                  is an incredibly powerful mitigation tool."
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 5: Crisis Management -->
+        <section id="part5" class="slide-section">
+          <div class="card p-8 md:p-10">
+            <p class="text-xl font-bold text-rose-400 mb-4">
+              Part 5: When the Storm Hits
+            </p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+              Process over panic.
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div class="card p-6">
+                <i class="fas fa-users card-icon text-rose-400"></i>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  The "War Room" Protocol
+                </h3>
+                <ul class="space-y-4 text-gray-300">
+                  <li class="flex items-start">
+                    <svg class="icon-bullet text-rose-400">
+                      <use href="#icon-strategy" /></svg
+                    ><span
+                      ><span class="highlight-text"
+                        >Establish Clear Roles:</span
+                      >
+                      An
+                      <span class="highlight-text">Incident Commander</span> to
+                      lead, a <span class="highlight-text">Comms Lead</span> to
+                      update stakeholders, and
+                      <span class="highlight-text">SMEs</span> to fix the
+                      issue.</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="icon-bullet text-rose-400">
+                      <use href="#icon-crisis" /></svg
+                    ><span
+                      ><span class="highlight-text"
+                        >Mitigate First, Diagnose Later:</span
+                      >
+                      The only goal is to restore service. A rollback, a feature
+                      flag toggle, or a failover is often the right first
+                      move.</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="icon-bullet text-rose-400">
+                      <use href="#icon-code" /></svg
+                    ><span
+                      ><span class="highlight-text">Tools:</span> Use dedicated
+                      channels in
+                      <span class="tool-item"
+                        ><i class="fab fa-slack tool-icon"></i>Slack</span
+                      >
+                      or <span class="tool-item">Teams</span> to centralize
+                      communication.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="card p-6">
+                <i class="fas fa-feather-alt card-icon text-rose-400"></i>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  The Blameless Post-mortem
+                </h3>
+                <blockquote
+                  class="text-gray-400 italic border-l-4 border-rose-400 pl-4 mb-4"
+                >
+                  "We are here to find flaws in our systems and processes, not
+                  to point fingers at our colleagues."
+                </blockquote>
+                <p class="text-gray-300">
+                  The output is not a document to be filed away; it's a list of
+                  concrete, assigned, and time-boxed action items in
+                  <span class="tool-item"
+                    ><i class="fab fa-jira tool-icon"></i>Jira</span
+                  >
+                  that make your system stronger.
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+              <button class="toggle-notes-btn">
+                <svg class="w-5 h-5"><use href="#icon-notes" /></svg>
+                <span class="button-text">Show Speaker Notes</span>
+              </button>
+              <div class="speaker-notes hidden mt-4">
+                <p>
+                  "Even with perfect preparation, incidents will happen. When
+                  they do, our goal shifts to
+                  <span class="highlight-text">rapid mitigation</span>. The 'war
+                  room' must be about process, not panic. Immediately establish
+                  clear roles: an
+                  <span class="highlight-text">Incident Commander</span> to
+                  manage the response, a
+                  <span class="highlight-text">Communications Lead</span> to
+                  handle stakeholders, and
+                  <span class="highlight-text">Subject Matter Experts</span> to
+                  do the hands-on work. The absolute number one priority is to
+                  <span class="highlight-text"
+                    >mitigate first, diagnose later</span
+                  >. What's the fastest, safest way to restore service? Do that
+                  first. Once the fire is out, the most important part begins:
+                  the <span class="highlight-text">Blameless Post-mortem</span>.
+                  We start every post-mortem with the Prime Directive, which
+                  states that we believe everyone did their best. We do this
+                  because blame creates fear. We're here to find flaws in
+                  systems, not to point fingers. The process is simple: build a
+                  detailed timeline, then use the
+                  <span class="highlight-text">'5 Whys'</span> technique to dig
+                  for the true root cause. The final output must be concrete,
+                  assigned <span class="highlight-text">Action Items</span> in a
+                  tool like Jira. This is how we turn a painful failure into a
+                  stronger system."
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6: Conclusion -->
+        <section id="part6" class="slide-section">
+          <div class="card p-8 md:p-10">
+            <p class="text-xl font-bold text-green-400 mb-4">
+              Part 6: The Path Forward
+            </p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+              Conclusion & Future State
+            </h2>
+            <div class="space-y-8">
+              <div>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  Your Resilience Checklist
+                </h3>
+                <ul class="space-y-3 text-gray-300 list-disc list-inside">
+                  <li>
+                    <span class="highlight-text"
+                      >Embrace the "Assume-Failure" Mindset:</span
+                    >
+                    Is this a part of your team's culture?
+                  </li>
+                  <li>
+                    <span class="highlight-text"
+                      >Invest Before the Crisis:</span
+                    >
+                    Are you funding work on observability and chaos engineering?
+                  </li>
+                  <li>
+                    <span class="highlight-text"
+                      >Build a Code-Level Firewall:</span
+                    >
+                    Are defensive patterns part of your code reviews?
+                  </li>
+                  <li>
+                    <span class="highlight-text"
+                      >Learn from Every Failure:</span
+                    >
+                    Do your post-mortems lead to real change?
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-xl mb-4">
+                  What's on the Horizon?
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div class="card p-6">
+                    <i class="fas fa-robot card-icon text-green-400"></i>
+                    <h4 class="font-bold text-white mb-2">AIOps</h4>
+                    <p class="text-gray-400 text-sm">
+                      Using ML for predictive analytics. Imagine getting an
+                      alert before an incident occurs, allowing you to prevent
+                      outages rather than just react to them.
+                    </p>
+                  </div>
+                  <div class="card p-6">
+                    <i class="fas fa-microchip card-icon text-green-400"></i>
+                    <h4 class="font-bold text-white mb-2">eBPF</h4>
+                    <p class="text-gray-400 text-sm">
+                      Revolutionary kernel-level observability. Tools like
+                      <span class="tool-item">Cilium</span> provide security and
+                      networking superpowers with minimal performance overhead.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-green-900/20 p-8 rounded-lg border border-green-500 text-center"
+              >
+                <h3 class="font-bold text-white text-2xl mb-3">
+                  Your Call to Action
+                </h3>
+                <p class="text-green-300 text-lg">
+                  "The best time to prepare for a crisis was yesterday. The next
+                  best time is now."
+                </p>
+                <p class="mt-3 text-white">
+                  Pick <span class="highlight-text">one thing</span>. Implement
+                  one timeout. Schedule one post-mortem. Start small and build
+                  momentum.
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+              <button class="toggle-notes-btn">
+                <svg class="w-5 h-5"><use href="#icon-notes" /></svg>
+                <span class="button-text">Show Speaker Notes</span>
+              </button>
+              <div class="speaker-notes hidden mt-4">
+                <p>
+                  "So, let's bring it all together. The most important takeaway
+                  is the cultural shift to an
+                  <span class="highlight-text">'assume-failure' mindset</span>.
+                  This requires a proactive investment in
+                  <span class="highlight-text">observability</span> and
+                  <span class="highlight-text">chaos engineering</span>,
+                  building a firewall at the code level with
+                  <span class="highlight-text">defensive patterns</span>, and
+                  creating a powerful feedback loop with
+                  <span class="highlight-text">blameless post-mortems</span>.
+                  Looking forward, two areas to watch are
+                  <span class="highlight-text">AIOps</span>, which uses machine
+                  learning to predict incidents, and
+                  <span class="highlight-text">eBPF</span>, a revolutionary
+                  kernel technology giving us unparalleled observability. Tools
+                  like <span class="highlight-text">Cilium</span> are already
+                  using it to redefine Kubernetes networking. I'll leave you
+                  with this: 'The best time to prepare for a crisis was
+                  yesterday. The next best time is now.' My call to action for
+                  you is to pick just
+                  <span class="highlight-text">one thing</span> from today's
+                  talk and apply it. Start small, build momentum, and lead the
+                  charge for a more resilient future. Thank you."
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      // --- Intersection Observer for active nav link ---
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const currentId = entry.target.id;
+              navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${currentId}`) {
+                  link.classList.add("active");
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: "-50% 0px -50% 0px" }
+      );
+
+      sections.forEach((section) => {
+        observer.observe(section);
+      });
+
+      // --- Copy to clipboard for code blocks ---
+      function copyCode(button) {
+        const pre = button.parentElement.querySelector("pre");
+        const text = pre.innerText;
+
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand("copy");
+          button.innerText = "Copied!";
+        } catch (err) {
+          console.error("Failed to copy text: ", err);
+          button.innerText = "Failed!";
+        }
+        document.body.removeChild(textArea);
+
+        setTimeout(() => {
+          button.innerText = "Copy";
+        }, 2000);
+      }
+
+      // --- Speaker Notes Toggle ---
+      const toggleNotesButtons = document.querySelectorAll(".toggle-notes-btn");
+      toggleNotesButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const notesView = button.nextElementSibling;
+          const buttonText = button.querySelector(".button-text");
+          const isHidden = notesView.classList.contains("hidden");
+
+          if (isHidden) {
+            notesView.classList.remove("hidden");
+            buttonText.textContent = "Hide Speaker Notes";
+          } else {
+            notesView.classList.add("hidden");
+            buttonText.textContent = "Show Speaker Notes";
+          }
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          // --- Flashcard Toggle (legacy details-style) ---
+          const flashcardToggles =
+            document.querySelectorAll(".flashcard-toggle");
+          // Keep track of debounce timers
+          const debounceTimers = new Map();
+
+          flashcardToggles.forEach((toggle) => {
+            // Determine the details element referenced by aria-controls or the next sibling
+            const controlId = toggle.getAttribute("aria-controls");
+            let details = null;
+            if (controlId) {
+              details = document.getElementById(controlId);
+            }
+            if (!details) {
+              // Fallback to nextElementSibling if the id lookup failed
+              const possible = toggle.nextElementSibling;
+              if (
+                possible &&
+                possible.classList &&
+                possible.classList.contains("flashcard-details")
+              ) {
+                details = possible;
+              }
+            }
+
+            // If we still don't have a details element, skip wiring this toggle to avoid errors
+            if (!details) return;
+
+            // Initialize aria-expanded attribute
+            const isHiddenInit = details.classList.contains("hidden");
+            toggle.setAttribute("aria-expanded", String(!isHiddenInit));
+
+            toggle.addEventListener("click", (event) => {
+              event.stopPropagation();
+
+              // Debounce rapid clicks (300ms delay)
+              const toggleId =
+                controlId ||
+                toggle.getAttribute("id") ||
+                Math.random().toString(36).slice(2);
+              if (debounceTimers.has(toggleId)) {
+                clearTimeout(debounceTimers.get(toggleId));
+              }
+
+              debounceTimers.set(
+                toggleId,
+                setTimeout(() => {
+                  debounceTimers.delete(toggleId);
+                }, 300)
+              );
+
+              // Toggle visibility with smooth animation
+              const isHidden = details.classList.contains("hidden");
+
+              if (isHidden) {
+                // Show details
+                details.classList.remove("hidden");
+                toggle.classList.add("active");
+                toggle.setAttribute("aria-expanded", "true");
+              } else {
+                // Hide details
+                details.classList.add("hidden");
+                toggle.classList.remove("active");
+                toggle.setAttribute("aria-expanded", "false");
+              }
+            });
+          });
+
+          // --- Flip-card behavior (new) ---
+          const flipCards = document.querySelectorAll(".flip-card");
+          flipCards.forEach((card) => {
+            if (!(card instanceof HTMLElement)) return;
+
+            function toggleContainerFlip(event) {
+              event && event.preventDefault();
+              // find the nearest container
+              let container = card.closest(".flip-card-container");
+              if (!container) {
+                // fallback: find ancestor with class 'card'
+                container = card.closest(".card");
+              }
+              if (!container) return;
+              const isNow = container.classList.toggle("flipped");
+              // update aria-pressed on the button for accessibility
+              card.setAttribute("aria-pressed", String(!!isNow));
+            }
+
+            card.addEventListener("click", toggleContainerFlip);
+            card.addEventListener("keydown", (e) => {
+              const key = e.code || e.key;
+              if (key === "Space" || key === " " || key === "Enter") {
+                e.preventDefault();
+                toggleContainerFlip(e);
+              }
+            });
+          });
+
+          // Ensure flip containers keep the front height so absolute faces don't collapse layout
+          const flipContainers = document.querySelectorAll(
+            ".flip-card-container"
+          );
+          function setContainerHeights() {
+            flipContainers.forEach((container) => {
+              const front = container.querySelector(".card-front");
+              const inner = container.querySelector(".card-flip-inner");
+              if (!front || !inner) return;
+              // measure front height including padding/margins
+              const computed = window.getComputedStyle(front);
+              const height = Math.ceil(
+                front.scrollHeight +
+                  parseFloat(computed.marginTop || 0) +
+                  parseFloat(computed.marginBottom || 0)
+              );
+              inner.style.height = height + "px";
+              container.style.minHeight = height + "px";
+            });
+          }
+
+          // back-face click should return to front, but ignore clicks on interactive elements
+          flipContainers.forEach((container) => {
+            const back = container.querySelector(".card-back");
+            if (back) {
+              back.addEventListener("click", (e) => {
+                // If the user clicked a link, button, or any interactive element, allow that action
+                const interactive = e.target.closest && e.target.closest('a, button, input, textarea, select');
+                if (interactive) return; // don't unflip on interactive clicks
+                e.preventDefault();
+                container.classList.remove("flipped");
+              });
+            }
+          });
+
+          // Back buttons on backs should also unflip their container
+          const backButtons = document.querySelectorAll('.back-btn');
+          backButtons.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+                  const container = btn.closest('.flip-card-container');
+                  if (container) container.classList.remove('flipped');
+                  // If user came from an examples link, attempt to navigate back to that section
+                  const origin = sessionStorage.getItem('examples-origin');
+                  if (origin) {
+                    // show dark overlay then navigate
+                    const overlay = document.getElementById('page-fade-overlay');
+                    if (overlay) overlay.classList.add('visible');
+                    setTimeout(() => {
+                      try { sessionStorage.removeItem('examples-origin'); } catch (err) { console.warn('sessionStorage remove failed', err); }
+                      location.href = origin;
+                    }, 300);
+                  }
+            });
+          });
+
+          // debounce resize
+          let resizeTimer = null;
+          window.addEventListener("resize", () => {
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+              setContainerHeights();
+            }, 150);
+          });
+
+          // initial sizing
+          setContainerHeights();
+          // Wire example links to store origin and animate before navigation
+          const exampleLinks = document.querySelectorAll('.toggle-link');
+          exampleLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+              // store current section id
+              const currentSection = window.location.hash || (() => {
+                // find the closest section ancestor of the link
+                const sec = link.closest('section');
+                return sec ? ('#' + sec.id) : '';
+              })();
+              try { sessionStorage.setItem('examples-origin', 'Quality.html' + currentSection); } catch (err) { console.warn('sessionStorage unavailable', err); }
+              // Animate a short dark overlay then allow normal navigation
+              e.preventDefault();
+              const overlay = document.getElementById('page-fade-overlay');
+              if (overlay) overlay.classList.add('visible');
+              const href = link.getAttribute('href');
+              setTimeout(() => { location.href = href; }, 300);
+            });
+          });
+        } catch (err) {
+          console.error("Flashcard init error:", err);
+        }
+      });
+    </script>
+  </body>
+</html>
