@@ -1480,7 +1480,7 @@
                 const sec = link.closest('section');
                 return sec ? ('#' + sec.id) : '';
               })();
-              try { sessionStorage.setItem('examples-origin', 'Quality.html' + currentSection); } catch (err) { console.warn('sessionStorage unavailable', err); }
+              try { sessionStorage.setItem('examples-origin', '/qualitypresenation' + currentSection); } catch (err) { console.warn('sessionStorage unavailable', err); }
               // Animate a short dark overlay then allow normal navigation
               e.preventDefault();
               const overlay = document.getElementById('page-fade-overlay');
